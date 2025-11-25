@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هاوليك - منصة الفيديو الاجتماعية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="منصة فيديو اجتماعية متكاملة - اكتشف، شارك، وابدع">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-logo glass-texture glass-glow">
+            <div class="logo-container glass-card">
+                <div class="logo-icon glass-pulse">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="48" height="48" rx="12" fill="url(#logoGradient)"/>
+                        <path d="M16 12C16 10.8954 16.8954 10 18 10H30C31.1046 10 32 10.8954 32 12V36C32 37.1046 31.1046 38 30 38H18C16.8954 38 16 37.1046 16 36V12Z" stroke="white" stroke-width="2"/>
+                        <path d="M20 18L26 22L20 26V18Z" fill="white"/>
+                    </svg>
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#8B5CF6"/>
+                            <stop offset="50%" style="stop-color:#A855F7"/>
+                            <stop offset="100%" style="stop-color:#C084FC"/>
+                        </linearGradient>
+                    </defs>
+                </div>
+                <h1 class="logo-text">هاوليك</h1>
+            </div>
+            <p class="splash-tagline">اكتشف العالم من خلال الفيديو</p>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app" class="app-container" style="display: none;">
+        
+        <!-- Video Feed Screen -->
+        <div id="feed-screen" class="screen active">
+            <div class="video-container">
+                <!-- Video Feed -->
+                <div class="video-feed" id="videoFeed">
+                    <!-- Videos will be dynamically loaded -->
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn like-btn" data-action="like">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="action-count" id="likeCount">0</span>
+                    </button>
+                    
+                    <button class="action-btn comment-btn" data-action="comment">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="action-count" id="commentCount">0</span>
+                    </button>
+                    
+                    <button class="action-btn share-btn" data-action="share">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none">
+                            <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="2"/>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" stroke="currentColor" stroke-width="2"/>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span class="action-count" id="shareCount">0</span>
+                    </button>
+                    
+                    <button class="action-btn more-btn" data-action="more">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                            <circle cx="12" cy="5" r="1" fill="currentColor"/>
+                            <circle cx="12" cy="19" r="1" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Video Info -->
+                <div class="video-info glass-card">
+                    <div class="user-info glass-avatar">
+                        <img class="user-avatar glass-avatar" id="currentUserAvatar" src="" alt="Avatar">
+                        <div class="user-details">
+                            <div class="username" id="currentUsername"></div>
+                            <div class="follow-btn glass-chip" id="followBtn">متابعة</div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-description" id="currentDescription"></div>
+                    
+                    <div class="hashtags" id="currentHashtags"></div>
+                    
+                    <div class="music-info">
+                        <svg class="music-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span class="music-name" id="currentMusic"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Screen -->
+        <div id="search-screen" class="screen">
+            <div class="search-container">
+                <div class="search-header">
+                    <h2>الاستكشاف</h2>
+                    <div class="search-bar">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <input type="text" placeholder="ابحث عن فيديوهات، مستخدمين، أو هاشتاجات..." id="searchInput">
+                    </div>
+                </div>
+                
+                <div class="trending-section">
+                    <h3>الأكثر رواجاً</h3>
+                    <div class="trending-videos" id="trendingVideos">
+                        <!-- Trending videos will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="categories-section">
+                    <h3>الفئات</h3>
+                    <div class="category-grid">
+                        <button class="category-btn active" data-category="all">الكل</button>
+                        <button class="category-btn" data-category="dance">رقص</button>
+                        <button class="category-btn" data-category="comedy">كوميديا</button>
+                        <button class="category-btn" data-category="education">تعليم</button>
+                        <button class="category-btn" data-category="cooking">طبخ</button>
+                        <button class="category-btn" data-category="music">موسيقى</button>
+                        <button class="category-btn" data-category="sports">رياضة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Screen -->
+        <div id="recommendations-screen" class="screen">
+            <div class="recommendations-container">
+                <div class="recommendations-header">
+                    <h2>توصيات ذكية</h2>
+                    <div class="ai-badge">
+                        <svg viewBox="0 0 24 24" fill="none" style="width: 16px; height: 16px;">
+                            <path d="M12 2l3.09 6.26L22 9l-5 4.87L18.18 22 12 18.73 5.82 22 7 13.87 2 9l6.91-.74L12 2z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>مدعوم بالذكاء الاصطناعي</span>
+                    </div>
+                </div>
+                
+                <div class="preferences-section">
+                    <h3>اهتماماتك</h3>
+                    <div class="preferences-tags" id="userPreferencesTags">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="recommendations-tabs">
+                    <button class="tab-btn active" data-tab="personalized">خصيص لك</button>
+                    <button class="tab-btn" data-tab="trending">شائع</button>
+                    <button class="tab-btn" data-tab="new">جديد</button>
+                </div>
+                
+                <div class="recommendations-content" id="recommendationsContent">
+                    <!-- Content will be loaded here -->
+                </div>
+                
+                <div class="insights-section">
+                    <h3>إحصائياتك</h3>
+                    <div class="insights-grid">
+                        <div class="insight-card">
+                            <div class="insight-value" id="totalWatchTime">--</div>
+                            <div class="insight-label">دقائق مشاهدة</div>
+                        </div>
+                        <div class="insight-card">
+                            <div class="insight-value" id="favoriteCategory">--</div>
+                            <div class="insight-label">التصنيف المفضل</div>
+                        </div>
+                        <div class="insight-card">
+                            <div class="insight-value" id="engagementLevel">--</div>
+                            <div class="insight-label">مستوى التفاعل</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="upload-screen" class="screen">
+            <div class="upload-container">
+                <div class="upload-header">
+                    <h2>رفع فيديو</h2>
+                </div>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="7,10 12,15 17,10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <p>اضغط لاختيار فيديو أو اسحب الملف هنا</p>
+                        <input type="file" id="fileInput" accept="video/*" style="display: none;">
+                        <button class="choose-file-btn" onclick="document.getElementById('fileInput').click()">اختر ملف</button>
+                    </div>
+                </div>
+                
+                <div class="video-editor" id="videoEditor" style="display: none;">
+                    <div class="editor-toolbar">
+                        <button class="editor-tool active" data-tool="trim">قص</button>
+                        <button class="editor-tool" data-tool="effects">تأثيرات</button>
+                        <button class="editor-tool" data-tool="text">نص</button>
+                        <button class="editor-tool" data-tool="music">موسيقى</button>
+                    </div>
+                    
+                    <div class="video-preview">
+                        <video id="previewVideo" controls></video>
+                    </div>
+                    
+                    <div class="editor-actions">
+                        <button class="btn-secondary" onclick="resetUpload()">إعادة اختيار</button>
+                        <button class="btn-primary" onclick="publishVideo()">نشر</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Screen -->
+        <div id="messages-screen" class="screen">
+            <div class="messages-container">
+                <!-- Messages Header -->
+                <div class="messages-header glass-card glass-interactive">
+                    <div class="header-left">
+                        <h2>الرسائل</h2>
+                        <div class="online-status glass-badge">
+                            <span class="status-dot online"></span>
+                            <span id="onlineCount">0 متصل</span>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <button class="header-btn glass-button" id="newChatBtn" title="محادثة جديدة">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2"/>
+                                <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </button>
+                        <button class="header-btn glass-button" id="settingsBtn" title="إعدادات">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search Chats -->
+                <div class="search-chats glass-texture">
+                    <div class="search-input-container">
+                        <svg class="search-icon glass-texture-subtle" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <input type="text" id="chatSearchInput" placeholder="ابحث في المحادثات...">
+                    </div>
+                </div>
+
+                <!-- Chat Type Filter -->
+                <div class="chat-type-filter">
+                    <button class="filter-btn active" data-type="all">الكل</button>
+                    <button class="filter-btn" data-type="direct">مباشر</button>
+                    <button class="filter-btn" data-type="group">جماعية</button>
+                    <button class="filter-btn" data-type="unread">غير مقروءة</button>
+                </div>
+
+                <!-- Chat List -->
+                <div class="chat-list" id="chatList">
+                    <!-- Chat items will be loaded here -->
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="quick-action-btn" id="createGroupBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>مجموعة جديدة</span>
+                    </button>
+                    <button class="quick-action-btn" id="broadcastBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M14.5 17.5L9 12l-2-2 3.5-3.5L12 8l-4-4-2 2 2 2-6 6L16 10" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>بث جماعي</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Individual Chat Screen -->
+        <div id="individual-chat-screen" class="screen chat-screen">
+            <div class="chat-header">
+                <button class="back-btn" id="backToChats">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M19 12H5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                
+                <div class="chat-contact-info">
+                    <div class="contact-avatar">
+                        <img src="" alt="Avatar" id="currentChatAvatar">
+                        <span class="online-indicator" id="chatOnlineStatus"></span>
+                    </div>
+                    <div class="contact-details">
+                        <h3 id="currentChatName">المستخدم</h3>
+                        <p id="chatStatus">متصل الآن</p>
+                    </div>
+                </div>
+
+                <div class="chat-actions">
+                    <button class="chat-action-btn" title="مكالمة صوتية">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="chat-action-btn" title="مكالمة فيديو">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M23 7l-7 5 7 5V7z" stroke="currentColor" stroke-width="2"/>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="chat-action-btn" title="معلومات" id="chatInfoBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 16v-4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 8h.01" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="messages-scroll" id="messagesScroll">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="message-input-container">
+                <div class="input-tools">
+                    <button class="tool-btn" title="إضافة ملف">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" title="مشاركة الصور">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2"/>
+                            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" title="ملاحظات صوتية">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2"/>
+                            <line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2"/>
+                            <line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" title="مشاركة الموقع">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="message-input-wrapper">
+                    <input type="text" id="messageInput" placeholder="اكتب رسالتك..." class="message-input">
+                    <button class="emoji-btn" id="emojiBtn" title="إضافة إيموجي">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="m8 14s1.5 2 4 2 4-2 4-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9" stroke="currentColor" stroke-width="2"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="send-btn" id="sendBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="22,2 15,22 11,13 2,9" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Group Chat Screen -->
+        <div id="group-chat-screen" class="screen chat-screen">
+            <div class="chat-header">
+                <button class="back-btn" id="backToChatsFromGroup">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M19 12H5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                
+                <div class="chat-contact-info">
+                    <div class="group-avatar">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="contact-details">
+                        <h3 id="currentGroupName">مجموعة جديدة</h3>
+                        <p id="groupMemberCount">0 أعضاء</p>
+                    </div>
+                </div>
+
+                <div class="chat-actions">
+                    <button class="chat-action-btn" title="إضافة أعضاء">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                            <line x1="19" y1="8" x2="19" y2="14" stroke="currentColor" stroke-width="2"/>
+                            <line x1="16" y1="11" x2="22" y2="11" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="chat-action-btn" title="إعدادات المجموعة" id="groupSettingsBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Group Messages Container -->
+            <div class="messages-container" id="groupMessagesContainer">
+                <div class="messages-scroll" id="groupMessagesScroll">
+                    <!-- Group messages will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Message Input (same as individual chat) -->
+            <div class="message-input-container">
+                <div class="input-tools">
+                    <button class="tool-btn" title="إضافة ملف">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" title="مشاركة الصور">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2"/>
+                            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="message-input-wrapper">
+                    <input type="text" id="groupMessageInput" placeholder="اكتب رسالتك للمجموعة..." class="message-input">
+                    <button class="send-btn" id="groupSendBtn">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="22,2 15,22 11,13 2,9" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div id="profile-screen" class="screen">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar-section">
+                        <img class="profile-avatar" src="" alt="Profile" id="profileAvatar">
+                        <button class="edit-profile-btn">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2"/>
+                                <path d="m18.5 2.5 a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="userPosts">0</div>
+                            <div class="stat-label">منشورات</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="userFollowers">0</div>
+                            <div class="stat-label">متابعون</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="userFollowing">0</div>
+                            <div class="stat-label">متابَع</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h3 class="profile-name" id="profileName"></h3>
+                        <p class="profile-bio" id="profileBio"></p>
+                        <div class="profile-actions">
+                            <button class="btn-primary">تعديل الملف الشخصي</button>
+                            <button class="btn-secondary">مشاركة الملف</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="content-tabs">
+                        <button class="tab-btn active" data-tab="videos">فيديوهات</button>
+                        <button class="tab-btn" data-tab="liked">مُعجب بها</button>
+                        <button class="tab-btn" data-tab="saved">محفوظة</button>
+                    </div>
+                    
+                    <div class="content-grid" id="profileContent">
+                        <!-- User's content will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav nav-glass glass-interactive">
+            <button class="nav-btn active" data-screen="feed">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/>
+                    <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>الرئيسية</span>
+            </button>
+            
+            <button class="nav-btn" data-screen="search">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>البحث</span>
+            </button>
+            
+            <button class="nav-btn" data-screen="recommendations">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M9.5 2A1.5 1.5 0 0 0 8 3.5v17A1.5 1.5 0 0 0 9.5 22h5a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 14.5 2h-5z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>التوصيات</span>
+            </button>
+            
+            <button class="nav-btn upload-btn" data-screen="upload">
+                <div class="upload-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <line x1="12" y1="5" x2="12" y2="19" stroke="white" stroke-width="2"/>
+                        <line x1="5" y1="12" x2="19" y2="12" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+            </button>
+            
+            <button class="nav-btn" data-screen="messages">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>الرسائل</span>
+            </button>
+            
+            <button class="nav-btn" data-screen="profile">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>الملف الشخصي</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modals -->
+    <div id="comment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>التعليقات</h3>
+                <button class="close-btn" onclick="closeModal('comment-modal')">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2"/>
+                        <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="comments-list" id="commentsList">
+                <!-- Comments will be loaded here -->
+            </div>
+            
+            <div class="comment-input">
+                <input type="text" placeholder="أضف تعليقاً..." id="commentInput">
+                <button class="send-comment-btn" onclick="sendComment()">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2"/>
+                        <polygon points="22,2 15,22 11,13 2,9" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>جارٍ التحميل...</p>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="notification-toast">
+        <div class="toast-content">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="scripts/app.js"></script>
+</body>
+</html>
